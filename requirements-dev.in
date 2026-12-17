@@ -10,5 +10,7 @@
 pytest>=8.0
 pyflakes>=3.0
 pip-audit>=2.7
+# Regenerates the locks (build.ps1 -UpdateYtDlp)
+pip-tools>=7.4
 # >=6.0: 5.x has known vulnerabilities (PYSEC-2023-292, PYSEC-2026-1813)
 pyinstaller>=6.0

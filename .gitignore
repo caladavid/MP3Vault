@@ -3,6 +3,7 @@ __pycache__/
 build/
 dist/
 *.spec
+!MP3Vault.spec
 
 .claude/
 

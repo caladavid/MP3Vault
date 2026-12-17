@@ -1,7 +1,4 @@
 import re
-import subprocess
-import sys
-
 import requests
 import yt_dlp
 
@@ -23,20 +20,11 @@ def newer_ytdlp_version(timeout=5):
     return None
 
 
-""" True when running as a PyInstaller-packaged .exe, which has no pip to call """
-def is_frozen():
-    return getattr(sys, 'frozen', False)
-
-
-""" Runs pip to upgrade yt-dlp in the current interpreter. Returns a user-facing message. """
-def update_ytdlp(timeout=120):
-    try:
-        result = subprocess.run(
-            [sys.executable, "-m", "pip", "install", "-U", "yt-dlp"],
-            capture_output=True, text=True, timeout=timeout,
-        )
-        if result.returncode == 0:
-            return "yt-dlp updated. Restart MP3Vault for the change to take effect."
-        return f"Update failed:\n{result.stderr[-500:]}"
-    except Exception as e:
-        return f"Update failed: {e}"
+""" What the update notice tells the user. MP3Vault never installs anything itself: build.ps1 is the
+only update path, so yt-dlp always comes from the hash-verified lock (requirements.txt) and the
+.exe, the .venv and the lock never drift apart. """
+def update_instructions(latest_version: str):
+    return (f"yt-dlp {latest_version} is available (installed: {yt_dlp.version.__version__}).\n\n"
+            "To update: close MP3Vault and run this in the project folder:\n\n"
+            "    .\\build.ps1 -UpdateYtDlp\n\n"
+            "It updates the lock, runs the tests and rebuilds the .exe.")

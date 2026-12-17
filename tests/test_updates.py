@@ -30,3 +30,10 @@ def test_same_version_not_reported():
     with mock.patch.object(updates.yt_dlp.version, "__version__", "2026.07.04"), \
          mock.patch.object(updates.requests, "get", return_value=_pypi("2026.7.4")):
         assert updates.newer_ytdlp_version() is None
+
+
+def test_update_instructions_point_to_build_script():
+    with mock.patch.object(updates.yt_dlp.version, "__version__", "2026.07.04"):
+        text = updates.update_instructions("2026.10.1")
+    assert "2026.10.1" in text and "2026.07.04" in text
+    assert ".\\build.ps1 -UpdateYtDlp" in text

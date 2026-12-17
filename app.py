@@ -177,24 +177,13 @@ class MP3Vault:
 
     """ Lights up the (always-present, normally blank/disabled) notice button in optionsRow """
     def showUpdateNotice(self, latestVersion):
+        self.latestYtDlpVersion = latestVersion
         self.updateNoticeButton.configure(text=f"yt-dlp {latestVersion} available", state="normal", fg_color="#191818")
 
 
-    """ Runs the actual update when the user clicks the notice — packaged .exe builds have no pip
-    to call, so those just get an informational message instead of an update attempt. """
+    """ Notice only: updating means rebuilding with build.ps1 (see core.updates.update_instructions) """
     def onUpdateNoticeClick(self):
-        if updates.is_frozen():
-            messagebox.showinfo("Update yt-dlp", "This is a packaged .exe — it can't run pip from inside itself. Rebuild the .exe with a newer yt-dlp installed, or check the yt-dlp GitHub releases page.")
-            return
-
-        self.updateNoticeButton.configure(state="disabled", text="Updating...")
-        threading.Thread(target=self._runYtDlpUpdate, daemon=True).start()
-
-
-    def _runYtDlpUpdate(self):
-        message = updates.update_ytdlp()
-        self.ui(lambda: messagebox.showinfo("Update yt-dlp", message))
-        self.ui(lambda: self.updateNoticeButton.configure(state="disabled", text=""))
+        messagebox.showinfo("Update yt-dlp", updates.update_instructions(self.latestYtDlpVersion))
 
 
     """ Start a new thread to fetch video information when a URL is provided. Each lookup gets a

@@ -4,9 +4,13 @@
 #   python -m piptools compile --generate-hashes --allow-unsafe --strip-extras -o requirements.txt requirements.in
 #
 # To update one package (e.g. a new yt-dlp after YouTube breaks something):
-#   python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --upgrade-package yt-dlp -o requirements.txt requirements.in
+#   python -m piptools compile --generate-hashes --allow-unsafe --strip-extras --upgrade-package yt-dlp --upgrade-package yt-dlp-ejs -o requirements.txt requirements.in
 customtkinter>=5.2.2
 pillow>=10.0.0
 mutagen>=1.46.0
 requests>=2.30.0
 yt-dlp>=2026.7.4
+# Script yt-dlp runs in deno to solve YouTube's JS challenges. Installed and hash-locked here
+# instead of yt-dlp downloading it from GitHub at runtime (--remote-components). Always update it
+# together with yt-dlp (build.ps1 -UpdateYtDlp does).
+yt-dlp-ejs>=0.9.0

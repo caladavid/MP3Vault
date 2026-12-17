@@ -4,6 +4,7 @@ import os
 import yt_dlp
 from yt_dlp.postprocessor import PostProcessor
 
+from core import jsruntime
 from core.models import Progress
 
 
@@ -37,6 +38,7 @@ def info_options():
         'extract_flat': True,
         'socket_timeout': 10,
         'extractor_args': EXTRACTOR_ARGS,
+        'js_runtimes': jsruntime.js_runtimes_option(),
         'logger': YTDLP_LOGGER,
         'color': NO_COLOR,
     }

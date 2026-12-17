@@ -19,16 +19,16 @@ def bundled_dir():
     return folder if os.path.isfile(os.path.join(folder, FFMPEG_EXE)) else None
 
 
-""" First folder on PATH that contains ffmpeg, considering ABSOLUTE entries only: an empty, "."
-or relative entry resolves against the current folder, which is exactly where a planted
-ffmpeg.exe would sit. """
-def search_path(path_env=None):
+""" First folder on PATH that contains `exe` (ffmpeg by default), considering ABSOLUTE entries
+only: an empty, "." or relative entry resolves against the current folder, which is exactly where
+a planted ffmpeg.exe would sit. Also used for deno (core.jsruntime). """
+def search_path(path_env=None, exe=FFMPEG_EXE):
     path_env = os.environ.get("PATH", "") if path_env is None else path_env
     for entry in path_env.split(os.pathsep):
         entry = entry.strip().strip('"')
         if not entry or not os.path.isabs(entry):
             continue
-        if os.path.isfile(os.path.join(entry, FFMPEG_EXE)):
+        if os.path.isfile(os.path.join(entry, exe)):
             return entry
     return None
 

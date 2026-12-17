@@ -3,7 +3,7 @@ import os
 
 import yt_dlp
 
-from core import errors, ffmpeg, naming, tagging, ytdl
+from core import errors, ffmpeg, jsruntime, naming, tagging, ytdl
 from core.models import BatchResult, DownloadOptions, TrackResult
 
 
@@ -33,6 +33,7 @@ def _download_options(opts: DownloadOptions, session: ytdl.DownloadSession, **ex
         'progress_hooks': [session.hook],
         "outtmpl": f'{opts.folder}/%(title)s.%(ext)s',
         'extractor_args': ytdl.EXTRACTOR_ARGS,
+        'js_runtimes': jsruntime.js_runtimes_option(),
         'logger': ytdl.YTDLP_LOGGER,
         'color': ytdl.NO_COLOR,
     }
